@@ -1,0 +1,38 @@
+<style>table{border-collapse:collapse;width:100%;margin:1em 0;}th,td{border:1px solid #ccc;padding:8px;text-align:left;}th{background-color:#f8f8f8;}</style>
+<h1>PROMPT 169</h1>
+<p><strong><a href="20260928_130146_capture.html">← Previous</a> | <a href="../full_transcript.html">Full Index</a> | <a href="20260928_131005_capture.html">Next →</a></strong></p>
+<hr />
+<p>[dad84@dad84-2013PC 202501]$ fd -t f . | sed -n 's/.<em>.([a-zA-Z0-9]</em>)$/\1/p' | tr '[:upper:]' '[:lower:]' | sort | uniq -c | sort -nr
+    935 jpg
+      5 org
+[dad84@dad84-2013PC 202501]$ fd -t f . -x file --mime-type {} | grep 'image/' | wc -l
+935
+[dad84@dad84-2013PC 202501]$ fd -t f . -x file --mime-type {} | grep 'image/' | cut -d: -f2 | sort | uniq -c | sort -n
+      1 00-02_2580x1405.jpg
+      1 00-07_2580x1405.jpg
+      1 00-12_2580x1405.jpg
+      1 00-18_2560x1385.jpg
+      1 00-20_2580x1405.jpg
+      1 00-22_2580x1405.jpg
+      1 00-38_2580x1405.jpg
+      1 00-52_2580x1405.jpg
+      1 00-53_2580x1405.jpg
+      1 00-59_493x489.jpg
+      1 01-08_787x330.jpg
+      1 01-16_2580x1405.jpg
+      1 01-26_2580x1405.jpg
+      1 01-42_488x696.jpg
+      1 01-46_2580x1405.jpg
+skipping a bunch of lines
+      2 56-49_2580x1405.jpg
+      2 56-59_2580x1405.jpg
+      2 58-35_2580x1405.jpg
+      2 58-57_2580x1405.jpg
+      2 59-45_2580x1405.jpg
+      3 01-33_2580x1405.jpg
+      3 49-25_2580x1405.jpg
+     10  image/jpeg</p>
+<p>what's going on with the MIME type approach here?</p>
+<hr />
+<p><strong><a href="20260928_130146_capture.html">← Previous</a> | <a href="../full_transcript.html">Full Index</a> | <a href="20260928_131005_capture.html">Next →</a></strong></p>
+<p>Edit: (find-file &quot;/home/dad84/Documents/2026/20260806-gemini-sort-screenshots/chat/captures/20260928_131001_capture.md&quot;)</p>
