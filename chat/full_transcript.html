@@ -25105,3 +25105,75 @@ fd -e png -t f . -j 8 -x identify -format &quot;%w %h\n&quot; {} 2&gt;/dev/null 
 <p>Now that 2025 is standardized entirely to <code>.jpg</code> and sidecar text files, the auto-sort and unsort scripts will run without skipping those ~1,400 desktop captures.</p>
 <p>Edit: (find-file &quot;/home/dad84/Documents/2026/20260806-gemini-sort-screenshots/chat/captures/20260928_133747_capture.md&quot;)</p>
 <hr />
+<h1>PROMPT 175</h1>
+<p>in the ocr script, how do we issue a system notification in linux (endeavourOS i3 desktop) that the script is finished?  in bash, I know about notify-send.  what do we have in python?</p>
+<p>Edit: (find-file &quot;/home/dad84/Documents/2026/20260806-gemini-sort-screenshots/chat/captures/20260928_153136_capture.md&quot;)</p>
+<hr />
+<h1>RESPONSE 175</h1>
+<p>In Python on Linux, you have three primary options depending on how light or feature-rich you want the implementation to be.</p>
+<p>Since <code>notify-send</code> uses standard Desktop Notifications (D-Bus), the simplest Python equivalent uses <code>subprocess</code> to call <code>notify-send</code> directly—or you can use Python libraries that interface with libnotify or D-Bus.</p>
+<hr />
+<h3>Option 1: Standard Library (<code>subprocess</code> + <code>notify-send</code>) — <strong>Recommended</strong></h3>
+<p>Since <code>notify-send</code> (from <code>libnotify</code>) is installed on EndeavourOS by default, executing it via <code>subprocess</code> requires zero external Python dependencies and works reliably across desktop environments (i3, dunst, mako, etc.).</p>
+<pre><code class="language-python">import subprocess
+
+
+def send_notification(
+    title: str, message: str, urgency: str = &quot;normal&quot;, icon: str = &quot;dialog-information&quot;
+):
+    &quot;&quot;&quot;
+    Sends a system notification via notify-send.
+    urgency: 'low', 'normal', or 'critical'
+    &quot;&quot;&quot;
+    subprocess.run(
+        [&quot;notify-send&quot;, &quot;-u&quot;, urgency, &quot;-i&quot;, icon, title, message],
+        check=False,
+    )
+
+
+# Usage at the end of your OCR script:
+send_notification(&quot;OCR Indexing&quot;, &quot;Finished processing screenshot OCR batch!&quot;)
+
+</code></pre>
+<hr />
+<h3>Option 2: <code>plyer</code> Library (Cross-platform Python wrapper)</h3>
+<p>If you prefer a pure Python API over spawning a subprocess, <code>plyer</code> provides a high-level notification wrapper.</p>
+<p><strong>Installation:</strong></p>
+<pre><code class="language-bash">pip install plyer
+
+</code></pre>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-python">from plyer import notification
+
+notification.notify(
+    title=&quot;OCR Processing Complete&quot;,
+    message=&quot;All screenshots have been indexed successfully.&quot;,
+    app_name=&quot;OCR Script&quot;,
+    timeout=5,  # Display time in seconds
+)
+
+</code></pre>
+<hr />
+<h3>Option 3: <code>notify2</code> or <code>jeepney</code> (Direct D-Bus / libnotify bindings)</h3>
+<p>If you want fine-grained control or callbacks without calling shell binaries, <code>notify2</code> wraps <code>libnotify</code>:</p>
+<p><strong>Installation:</strong></p>
+<pre><code class="language-bash">pip install notify2
+
+</code></pre>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-python">import notify2
+
+notify2.init(&quot;OCR Script&quot;)
+n = notify2.Notification(
+    &quot;OCR Script Complete&quot;,
+    &quot;Finished indexing screenshots for SQLite FTS5 search.&quot;,
+    &quot;dialog-information&quot;,  # Icon name or path to custom PNG
+)
+n.show()
+
+</code></pre>
+<hr />
+<h3>Tip for i3 / Dunst setup</h3>
+<p>If you use a notification daemon like <strong>dunst</strong> in i3, <code>notify-send</code> (Option 1) integrates automatically with your dunst configuration rules (<code>dunstrc</code>), urgency colors, and sound triggers without any extra Python configuration.</p>
+<p>Edit: (find-file &quot;/home/dad84/Documents/2026/20260806-gemini-sort-screenshots/chat/captures/20260928_153142_capture.md&quot;)</p>
+<hr />

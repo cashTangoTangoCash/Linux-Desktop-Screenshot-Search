@@ -24,6 +24,18 @@ COMMON_DOMAINS = [
 PC_SCREENSHOT_PATTERN = re.compile(r".*\.jpg$", re.IGNORECASE)
 DATE_PATTERN = re.compile(r"(\d{4}-\d{2}-\d{2}-\d{2}:\d{2}-\d{2})")
 
+def send_notification(
+    title: str, message: str, urgency: str = "normal", icon: str = "dialog-information"
+):
+    """
+    Sends a system notification via notify-send.
+    urgency: 'low', 'normal', or 'critical'
+    """
+    subprocess.run(
+        ["notify-send", "-u", urgency, "-i", icon, title, message],
+        check=False,
+    )
+
 # Load local system dictionary once at startup
 WORDS_FILE = Path("/usr/share/dict/words")
 if WORDS_FILE.is_file():
@@ -317,7 +329,7 @@ def process_ocr():
             indexed_count += 1
 
     print("\nOCR Indexing Complete.")
-
+    send_notification("OCR Indexing", "Finished processing screenshot OCR batch!")
 
 if __name__ == "__main__":
     process_ocr()
