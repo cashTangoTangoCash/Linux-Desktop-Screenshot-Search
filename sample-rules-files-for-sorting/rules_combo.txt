@@ -1,0 +1,2 @@
+# Matches Instagram URLs AND "nua" in full text
+instagram\.com | nua | nua-audac-bike-on-craigslist-athens-pa

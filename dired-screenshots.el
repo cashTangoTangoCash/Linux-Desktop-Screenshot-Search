@@ -1,6 +1,6 @@
 ;; -*- lexical-binding: t; -*-
 (defun my/dired-organize-screenshots-by-month (&optional dir)
-  "Move dated screenshots (YYYY-MM-DD-*) in DIR into YYYYMM subdirectories."
+  "Move dated screenshots (YYYY-MM-DD-*) and sidecar files in DIR into YYYYMM subdirectories."
   ;; (interactive "DDirectory: ")
   (interactive "Dconfirm origin directory (not the destination directory!): ")
   (let* ((target-dir (file-name-as-directory (expand-file-name (or dir default-directory))))

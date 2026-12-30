@@ -1,0 +1,40 @@
+# Regex pattern | Target Subfolder
+
+# to sort matching rules to the bottom of this file, use my/screenshot-sorting-rules-move-matching-rules-to-bottom from local_helpers.el
+
+# rules for this month
+audio classics | audioclassics
+backpack | lowe-alpine-backpack
+lowe alpine | lowe-alpine-backpack
+
+# rules for any month
+forecast\.weather\.gov | weather
+
+# --- news ---
+ars technica | news
+theguardian | news
+cbs | news
+cnbc | news
+cnn | news
+confirmed dead | news
+kalshi | kalshi
+llbean | shopping-ll-bean
+mangus farm | mangus-farms
+marketwatch | news
+mit technology review | science-news
+nbc news | news
+obituary | obituary
+page six | news
+page six | news
+pick blueberry | pick-blueberries-local-farms
+pirro | news
+the guardian | news
+the independent | news
+the new york times | news
+today\.com | news
+trump | news
+wbng | news
+wired | news
+yahoo finance | news
+soloflex | soloflex
+solo flex | soloflex

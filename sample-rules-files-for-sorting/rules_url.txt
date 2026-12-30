@@ -1,0 +1,40 @@
+# Regex pattern | Target Subfolder
+
+# rules for this month
+
+# rules for any month
+wnbf\.com | news
+craigslist\.org | craigslist
+wikipedia\.org | wikipedia
+howard\s*hanna|mls\s*#?\s*[a-z]?\d{6,8}|new\s*listing | housing-listings
+news\.google\.com | news
+cambriabike\.com | shopping-cambria-bike
+jensonusa\.com | shopping-jenson-usa-bike
+amazon\.com | shopping-amazon
+bikeradar\.com | shopping-bikeradar-bike
+rottentomatoes\.com | movies
+audioclassics\.com | audioclassics
+forecast\.weather\.gov | weather
+npr\.org | news
+ebay\.com | shopping-ebay
+github\.com | github
+arstechnica\.com | technology
+gizmodo\.com | news
+nytimes\.com | news
+theguardian\.com | news
+techcrunch\.com | technology
+mirror | bike-mirrors
+bbc\.com | news
+pricechopper | pricechopper
+today\.com | news
+people\.com | news
+nystateofhealth\.ny\.gov | new-york-state-of-health
+accuweather\.com | weather
+eonline\.com | news
+wbng\.com | news
+x\.com | news
+nyseg\.com | nyseg
+spectrum\.net | spectrum-internet
+mytwintiers\.com | news
+dmv\.ny\.gov | NYS-DMV
+llbean\.com | shopping-ll-bean
